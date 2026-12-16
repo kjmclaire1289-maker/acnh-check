@@ -6,10 +6,15 @@
 <title>모동숲 아이템 체크</title>
 <meta name="claude:search" content="모여봐요 동물의 숲 아이템과 의류의 보유 수량을 확인하는 체크리스트입니다. 확인할 카테고리를 여러 개 고른 뒤 아이템별로 체크하고 개수를 입력합니다. 구템과 신템은 태그로 표시됩니다. 도감, 카탈로그 트래커.">
 <style>
-:root{color-scheme:light;--bg:#f4f1e4;--card:#fffdf5;--ink:#4a3f2a;--sub:#6f644c;--line:#d9d0b4;--field:#fffdf5;--edge:#9c906f;--leaf:#237556;--leafbg:#dff1e6;--onleaf:#ffffff;--new:#a8480f;--newbg:#fdebdc}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161512;--card:#25231d;--ink:#f6f0df;--sub:#cbc1a8;--line:#4d483a;--field:#181713;--edge:#8b8269;--leaf:#6fd9ac;--leafbg:#1d4233;--onleaf:#0d2218;--new:#ffbd8f;--newbg:#55341d}}
-:root[data-theme="light"]{color-scheme:light;--bg:#f4f1e4;--card:#fffdf5;--ink:#4a3f2a;--sub:#6f644c;--line:#d9d0b4;--field:#fffdf5;--edge:#9c906f;--leaf:#237556;--leafbg:#dff1e6;--onleaf:#ffffff;--new:#a8480f;--newbg:#fdebdc}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#161512;--card:#25231d;--ink:#f6f0df;--sub:#cbc1a8;--line:#4d483a;--field:#181713;--edge:#8b8269;--leaf:#6fd9ac;--leafbg:#1d4233;--onleaf:#0d2218;--new:#ffbd8f;--newbg:#55341d}
+:root{color-scheme:light;--bg:#e8f6f1;--card:#ffffff;--ink:#1d3936;--sub:#4c6b66;--line:#cbe5de;--field:#f6fcfa;--edge:#8db7ad;--leaf:#0e8577;--leafbg:#d2f0e8;--onleaf:#ffffff;--new:#c0392b;--newbg:#fde2de;--old:#1f5fa8;--oldbg:#e0ebf9;--shadow:0 2px 10px rgba(14,100,90,.10)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1630;--card:#18223f;--ink:#eef1fb;--sub:#aab4d4;--line:#2b3862;--field:#121b36;--edge:#5a6a9e;--leaf:#ffd166;--leafbg:#3a3320;--onleaf:#1b1708;--new:#ff9b8c;--newbg:#4a2229;--old:#9cc7ff;--oldbg:#1d3354;--shadow:0 3px 12px rgba(0,0,0,.40)}}
+:root[data-theme="light"]{color-scheme:light;--bg:#e8f6f1;--card:#ffffff;--ink:#1d3936;--sub:#4c6b66;--line:#cbe5de;--field:#f6fcfa;--edge:#8db7ad;--leaf:#0e8577;--leafbg:#d2f0e8;--onleaf:#ffffff;--new:#c0392b;--newbg:#fde2de;--old:#1f5fa8;--oldbg:#e0ebf9;--shadow:0 2px 10px rgba(14,100,90,.10)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1630;--card:#18223f;--ink:#eef1fb;--sub:#aab4d4;--line:#2b3862;--field:#121b36;--edge:#5a6a9e;--leaf:#ffd166;--leafbg:#3a3320;--onleaf:#1b1708;--new:#ff9b8c;--newbg:#4a2229;--old:#9cc7ff;--oldbg:#1d3354;--shadow:0 3px 12px rgba(0,0,0,.40)}
+html:root[data-mode="light"]{color-scheme:light;--bg:#e8f6f1;--card:#ffffff;--ink:#1d3936;--sub:#4c6b66;--line:#cbe5de;--field:#f6fcfa;--edge:#8db7ad;--leaf:#0e8577;--leafbg:#d2f0e8;--onleaf:#ffffff;--new:#c0392b;--newbg:#fde2de;--old:#1f5fa8;--oldbg:#e0ebf9;--shadow:0 2px 10px rgba(14,100,90,.10)}
+html:root[data-mode="dark"]{color-scheme:dark;--bg:#0e1630;--card:#18223f;--ink:#eef1fb;--sub:#aab4d4;--line:#2b3862;--field:#121b36;--edge:#5a6a9e;--leaf:#ffd166;--leafbg:#3a3320;--onleaf:#1b1708;--new:#ff9b8c;--newbg:#4a2229;--old:#9cc7ff;--oldbg:#1d3354;--shadow:0 3px 12px rgba(0,0,0,.40)}
+.cat,li,.row,.notice,dialog{border-radius:16px!important;box-shadow:var(--shadow)}#result li.group{box-shadow:none}button{border-radius:12px}.cat{border-width:1px}
+.tag:not(.new){background:var(--oldbg);color:var(--old);border-color:var(--oldbg)}progress.old::-webkit-progress-value{background:var(--old)}progress.old::-moz-progress-bar{background:var(--old)}
+.tbtns{margin-left:auto;display:flex;gap:6px}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
 main{max-width:760px;margin:0 auto;padding:20px 14px 90px}
@@ -39,7 +44,7 @@ input[type=checkbox]{accent-color:var(--leaf)}
 #status{margin-top:8px}.tools .right{margin-left:auto}.msg:empty{display:none}.msg{margin-top:8px}
 </style>
 <style>.titlerow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.titlerow h1{margin:0}.titlerow button{margin-left:auto;font-size:.82rem;padding:6px 10px}</style>
-<div class="titlerow"><h1>모동숲 아이템 체크</h1><button class="danger" id="reset" disabled>모든 체크 초기화</button></div>
+<div class="titlerow"><h1>모동숲 아이템 체크</h1><div class="tbtns"><button id="mode" aria-label="화면 모드 바꾸기">다크 모드</button><button class="danger" id="reset" disabled>모든 체크 초기화</button></div></div>
 <p id="status" role="status">저장된 수량을 불러오는 중…</p>
 <p id="resetmsg" role="status"></p>
 <section id="pick">
@@ -141,6 +146,13 @@ let sel=new Set(), cur=0, view=-1, state="all", ready=false, col=null;
 const LS="acnh-check";
 function lsGet(k){try{return JSON.parse(localStorage.getItem(LS+k))}catch{return null}}
 function lsSet(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch{}}
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+const isDark=()=>root.dataset.mode?root.dataset.mode==="dark":root.dataset.theme?root.dataset.theme==="dark":mq.matches;
+function modeLabel(){$("#mode").textContent=isDark()?"라이트 모드":"다크 모드"}
+function setMode(m){if(m)root.dataset.mode=m;else delete root.dataset.mode;modeLabel()}
+setMode(lsGet("mode"));
+$("#mode").onclick=()=>{const m=isDark()?"light":"dark";lsSet("mode",m);setMode(m)};
+mq.addEventListener&&mq.addEventListener("change",modeLabel);new MutationObserver(modeLabel).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 (lsGet("sel")||[]).forEach(id=>{const i=DATA.findIndex(c=>c.id===id);if(i>=0)sel.add(i)});
 const caps=DATA.map(c=>new Map(c.items.map(i=>[i[0],i[1]])));
 const n=(c,name)=>Math.min(counts[c][name]||0,caps[c].get(name));
