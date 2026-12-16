@@ -150,6 +150,7 @@ const has=(c,e)=>e<0?only(c)<0:present(c,e);
 const savedScope=lsGet("scope")||{};
 const scope=DATA.map((c,i)=>{const v=savedScope[c.id];return (v===0||v===1)&&has(i,v)?v:only(i)});
 const setScope=(c,v)=>{scope[c]=v;lsSet("scope",Object.fromEntries(DATA.map((d,i)=>[d.id,scope[i]])))};
+const clearPick=()=>{sel.clear();DATA.forEach((c,i)=>scope[i]=only(i));lsSet("scope",{})};
 const scoped=c=>DATA[c].items.filter(x=>scope[c]<0||x[2]===scope[c]);
 const scopeName=v=>v<0?"모두":v?"신템":"구템";
 const shownEra=()=>scope[cur]>=0?scope[cur]:view;
@@ -366,10 +367,10 @@ $("#reset").onclick=()=>{
   const one=!$("#check").hidden;
   targets=one?[cur]:DATA.map((c,i)=>i);
   const k=targets.reduce((a,c)=>a+recorded(c),0);
-  if(!k){if(!one){sel.clear();drawPick()}$("#resetmsg").textContent=one?`${DATA[cur].name}에는 초기화할 체크가 없어요.`:"카테고리 선택을 해제했어요. 초기화할 체크는 없었어요.";return}
+  if(!k){if(!one){clearPick();drawPick()}$("#resetmsg").textContent=one?`${DATA[cur].name}에는 초기화할 체크가 없어요.`:"카테고리 선택과 범위 설정을 초기화했어요. 초기화할 체크는 없었어요.";return}
   $("#resetmsg").textContent="";
   ask(one?`${DATA[cur].name} 체크를 초기화할까요?`:"모든 체크를 초기화할까요?",
-    `${one?DATA[cur].name+" 카테고리(구템·신템 모두)":"모든 카테고리"}에 기록한 ${k}종의 수량이 0이 돼요.${one?"":" 고른 카테고리도 모두 해제돼요."} 되돌릴 수 없어요.`,
+    `${one?DATA[cur].name+" 카테고리(구템·신템 모두)":"모든 카테고리"}에 기록한 ${k}종의 수량이 0이 돼요.${one?"":" 고른 카테고리와 범위 설정도 초기화돼요."} 되돌릴 수 없어요.`,
     "초기화",resetTargets);
 };
 $("#no").onclick=()=>$("#ask").close();
@@ -381,7 +382,7 @@ function resetTargets(){
     for(const k of names){counts[i][k]=0;dirty[i][k]=0}
     save(i);
   }
-  if($("#check").hidden){sel.clear();drawPick();$("#resetmsg").textContent="모든 체크와 카테고리 선택을 초기화했어요."}
+  if($("#check").hidden){clearPick();drawPick();$("#resetmsg").textContent="모든 체크와 카테고리 선택, 범위 설정을 초기화했어요."}
   else{drawList();$("#resetmsg").textContent=`${DATA[cur].name} 체크를 초기화했어요.`}
 }
 
