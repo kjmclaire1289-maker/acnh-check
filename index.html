@@ -471,11 +471,15 @@ input[type=checkbox]:indeterminate{background:var(--leafbg);border-color:var(--l
 li input[type=checkbox],#allbox{width:26px;height:26px}
 .cat input{width:22px;height:22px;margin:1px 0 0}
 #list li{align-items:flex-start}
-#list li>input[type=checkbox]{margin:0}
-#list li>.name{line-height:26px}
+#list li>input[type=checkbox]{margin:4px 0 0}
+#list li>.name{line-height:26px;margin-top:4px}
 #list li>.name .meta{line-height:1.5;margin-top:6px}
 #list li>.name>:first-child{line-height:26px}
-#list li>.step{margin-top:-4px}
+#list li>.step{margin-top:0}
+li{padding:16px}
+#result li.group{padding:var(--s-sec) 2px 4px}
+.chips{padding-left:38px}
+@media(max-width:480px){.chips{padding-left:0}}
 </style>
 </body>
 </html>
