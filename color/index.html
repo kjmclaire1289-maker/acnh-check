@@ -515,6 +515,19 @@ li input[type=checkbox],#allbox{width:34px;height:34px}
 #list li>.name{margin-top:0;line-height:34px}
 #list li>.name>:first-child{line-height:34px}
 .step input{height:34px}
+/* 카드 구역 나누기(2026-12-17): 1줄 체크박스·이름·−/+ / 2줄 신구템·컬러 수 / (색상판) 3줄 색상 선택 */
+#list li{gap:8px 12px}
+#list li>input[type=checkbox]{order:0}
+#list li>.name{display:contents}
+#list li>.name>:first-child{order:1;flex:1 1 0;min-width:0;line-height:34px;margin:0;cursor:pointer}
+#list li>.step{order:2}
+#list li>.name .meta{order:3;flex:1 0 100%;margin:0;padding:0}
+#list li>.chips{order:4;margin-top:4px}
+/* 체크박스·−/+ 30px(2026-12-17) */
+li input[type=checkbox],#allbox{width:30px;height:30px}
+.step button{width:30px;height:30px}
+.step input{height:30px;width:44px}
+#list li>.name>:first-child{line-height:30px}
 </style>
 </body>
 </html>
