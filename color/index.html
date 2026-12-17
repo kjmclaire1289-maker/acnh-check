@@ -458,5 +458,33 @@ async function init(){
 }
 init();
 </script>
+<style id="spacing">
+/* 여백 기준(2026-12-17): 좌우 24 · 제목-본문 16 · 섹션 32 · 탭-카드/반복 12 · 버튼 12 · 탭 바 내부 16 */
+:root{--gx:24px;--s-title:16px;--s-sec:32px;--s-rep:12px;--s-btn:12px;--s-tab:16px}
+main{padding:24px var(--gx) 128px}
+.titlerow{gap:var(--s-btn);margin-bottom:var(--s-title)}
+.tbtns{gap:var(--s-btn)}
+#status{margin-top:0}
+h2{margin:var(--s-sec) 0 var(--s-title)}
+.tools{gap:var(--s-btn);margin-top:var(--s-title)}
+.grid{gap:var(--s-rep)}
+.notice{margin:var(--s-sec) 0 0;padding:var(--s-title)}
+.bar{padding:var(--s-tab) var(--gx) calc(var(--s-tab) + env(safe-area-inset-bottom,0px));gap:var(--s-btn)}
+.tabs,.tabrow{gap:var(--s-btn)}
+.head{padding:var(--s-tab) 0 var(--s-rep)}
+.filters{gap:var(--s-btn);margin-top:var(--s-rep)}
+#states{margin-top:var(--s-rep)}
+#sum{margin:var(--s-title) 0 var(--s-rep)}
+li{margin-bottom:var(--s-rep);gap:var(--s-btn)}
+.row{margin-bottom:var(--s-rep);gap:var(--s-btn)}
+.seg,.step{gap:var(--s-btn)}
+.chips{gap:var(--s-btn)}
+dialog div{gap:var(--s-btn)}
+#rtabs{margin-top:0}
+#rlist .filters{margin:var(--s-rep) 0 var(--s-rep)}
+#result li.group{padding:var(--s-sec) 2px 4px}
+#result li.group:first-child{padding-top:var(--s-title)}
+.legend{margin-top:var(--s-rep)}
+</style>
 </body>
 </html>
