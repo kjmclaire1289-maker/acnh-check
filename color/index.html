@@ -485,6 +485,10 @@ dialog div{gap:var(--s-btn)}
 #result li.group{padding:var(--s-sec) 2px 4px}
 #result li.group:first-child{padding-top:var(--s-title)}
 .legend{margin-top:var(--s-rep)}
+/* 색상 칩: 44px 터치 영역(2026-12-17) */
+.chips button{min-height:44px;min-width:44px;padding:0 14px;font-size:.9rem;border-width:2px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.chips button.on::before{content:"✓";font-weight:800}
+.chips button:not(.on){background:var(--card)}
 </style>
 </body>
 </html>
