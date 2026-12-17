@@ -260,7 +260,7 @@ function paint(li){
   li.querySelector(".step input").value=v;
   li.querySelector('[data-d="1"]').disabled=v>=max;li.querySelector('[data-d="-1"]').disabled=v<=0;
   const p=picks(cur,name),un=v-p.length;
-  li.querySelector("small").textContent=`컬러 ${max}종`+(v&&v<max?` · ${max-v}개 부족`:"")+(vlist(cur,name)&&un>0?` · 색 미지정 ${un}`:"");
+  li.querySelector("small").textContent=`${max}종`+(v&&v<max?` · ${max-v}개 부족`:"")+(vlist(cur,name)&&un>0?` · 색 미지정 ${un}`:"");
   li.querySelectorAll(".chips button").forEach(b=>{const on=p.includes(Number(b.dataset.v));b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 }
 const listed=()=>[...$("#list").children].map(li=>DATA[cur].items[li.dataset.k]);

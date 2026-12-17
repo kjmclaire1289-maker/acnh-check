@@ -246,7 +246,7 @@ function paint(li){
   li.querySelector("[type=checkbox]").checked=v>=max;
   li.querySelector(".step input").value=v;
   li.querySelector('[data-d="1"]').disabled=v>=max;li.querySelector('[data-d="-1"]').disabled=v<=0;
-  li.querySelector("small").textContent=`컬러 ${max}종`+(v&&v<max?` · ${max-v}개 부족`:"");
+  li.querySelector("small").textContent=`${max}종`+(v&&v<max?` · ${max-v}개 부족`:"");
 }
 const listed=()=>[...$("#list").children].map(li=>DATA[cur].items[li.dataset.k]);
 function allState(){
