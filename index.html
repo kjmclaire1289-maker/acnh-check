@@ -462,6 +462,18 @@ dialog div{gap:var(--s-btn)}
 #result li.group{padding:var(--s-sec) 2px 4px}
 #result li.group:first-child{padding-top:var(--s-title)}
 .legend{margin-top:var(--s-rep)}
+/* 원형 체크박스, 체크박스와 이름 첫 줄 맞춤(2026-12-17) */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;border:2px solid var(--edge);border-radius:50%;background:var(--card);display:inline-grid;place-items:center;cursor:pointer;flex:none}
+input[type=checkbox]::after{content:"";width:28%;height:52%;border:solid var(--onleaf);border-width:0 2.5px 2.5px 0;transform:translateY(-12%) rotate(45deg);opacity:0}
+input[type=checkbox]:checked{background:var(--leaf);border-color:var(--leaf)}
+input[type=checkbox]:checked::after{opacity:1}
+input[type=checkbox]:indeterminate{background:var(--leafbg);border-color:var(--leaf)}
+li input[type=checkbox],#allbox{width:26px;height:26px}
+.cat input{width:22px;height:22px;margin:1px 0 0}
+#list li{align-items:flex-start}
+#list li>input[type=checkbox]{margin:4px 0 0}
+#list li>.name{padding-top:4px}
+#list li>.step{margin-top:0}
 </style>
 </body>
 </html>
