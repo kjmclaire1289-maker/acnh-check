@@ -507,6 +507,8 @@ li{padding:16px}
 .chips button{min-height:44px;min-width:44px;padding:0 14px;font-size:.9rem;border-width:2px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .chips button.on::before{content:"✓";font-weight:800}
 .chips button:not(.on){background:var(--card)}
+/* 카드 레이아웃(2026-12-17): 색상 칩 줄을 카드 전체 너비로 분리 */
+.chips{padding-left:0!important;margin-top:4px;padding-top:16px;border-top:1px solid var(--line);flex-basis:100%;width:100%}
 </style>
 </body>
 </html>
