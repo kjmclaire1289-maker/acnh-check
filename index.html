@@ -471,9 +471,11 @@ input[type=checkbox]:indeterminate{background:var(--leafbg);border-color:var(--l
 li input[type=checkbox],#allbox{width:26px;height:26px}
 .cat input{width:22px;height:22px;margin:1px 0 0}
 #list li{align-items:flex-start}
-#list li>input[type=checkbox]{margin:4px 0 0}
-#list li>.name{padding-top:4px}
-#list li>.step{margin-top:0}
+#list li>input[type=checkbox]{margin:0}
+#list li>.name{line-height:26px}
+#list li>.name .meta{line-height:1.5}
+#list li>.name>:first-child{line-height:26px}
+#list li>.step{margin-top:-4px}
 </style>
 </body>
 </html>

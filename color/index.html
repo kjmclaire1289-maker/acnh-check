@@ -494,9 +494,11 @@ input[type=checkbox]:indeterminate{background:var(--leafbg);border-color:var(--l
 li input[type=checkbox],#allbox{width:26px;height:26px}
 .cat input{width:22px;height:22px;margin:1px 0 0}
 #list li{align-items:flex-start}
-#list li>input[type=checkbox]{margin:4px 0 0}
-#list li>.name{padding-top:4px}
-#list li>.step{margin-top:0}
+#list li>input[type=checkbox]{margin:0}
+#list li>.name{line-height:26px}
+#list li>.name .meta{line-height:1.5}
+#list li>.name>:first-child{line-height:26px}
+#list li>.step{margin-top:-4px}
 /* 색상 칩: 44px 터치 영역(2026-12-17) */
 .chips button{min-height:44px;min-width:44px;padding:0 14px;font-size:.9rem;border-width:2px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .chips button.on::before{content:"✓";font-weight:800}
