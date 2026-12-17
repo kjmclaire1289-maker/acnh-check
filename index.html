@@ -483,6 +483,12 @@ li{padding:16px}
 /* 카드 레이아웃(2026-12-17) */
 #list .meta{flex-wrap:nowrap}
 #list .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 체크박스·−/+ 버튼 크기 통일 34px(2026-12-17) */
+li input[type=checkbox],#allbox{width:34px;height:34px}
+#list li>input[type=checkbox]{margin:0}
+#list li>.name{margin-top:0;line-height:34px}
+#list li>.name>:first-child{line-height:34px}
+.step input{height:34px}
 </style>
 </body>
 </html>

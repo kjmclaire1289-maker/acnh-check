@@ -509,6 +509,12 @@ li{padding:16px}
 .chips button:not(.on){background:var(--card)}
 /* 카드 레이아웃(2026-12-17): 색상 칩 줄을 카드 전체 너비로 분리 */
 .chips{padding-left:0!important;margin-top:4px;padding-top:16px;border-top:1px solid var(--line);flex-basis:100%;width:100%}
+/* 체크박스·−/+ 버튼 크기 통일 34px(2026-12-17) */
+li input[type=checkbox],#allbox{width:34px;height:34px}
+#list li>input[type=checkbox]{margin:0}
+#list li>.name{margin-top:0;line-height:34px}
+#list li>.name>:first-child{line-height:34px}
+.step input{height:34px}
 </style>
 </body>
 </html>
